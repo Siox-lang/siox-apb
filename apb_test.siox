@@ -6,7 +6,7 @@ use apb::{Apb, Completer};
 // A one-register Completer with no wait states.
 entity Register { clk: Bit in, bus: Apb<12, 32> Completer }
 impl Register {
-    let value: unsigned[32] = 0;
+    let value: unsigned<32> = 0;
     step: process {
         if clk.rising() {
             if bus.psel and bus.penable and bus.pwrite {

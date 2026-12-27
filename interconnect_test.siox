@@ -5,7 +5,7 @@ use apb::{Apb, Completer, Interconnect};
 
 entity Register { clk: Bit in, bus: Apb<12, 32> Completer }
 impl Register {
-    let value: unsigned[32] = 0;
+    let value: unsigned<32> = 0;
     step: process {
         if clk.rising() {
             if bus.psel and bus.penable and bus.pwrite {
@@ -21,7 +21,7 @@ impl Register {
 // Two registers behind the interconnect, 256 bytes apart.
 entity System { clk: Bit in, up: Apb<12, 32> Completer }
 impl System {
-    let down: Apb<12, 32>[2];
+    let down: [Apb<12, 32>; 2];
     let bus: Interconnect<12, 32, 2, 8> = { .up = up, .down = down };
     let r0: Register = { .clk = clk, .bus = down[0] };
     let r1: Register = { .clk = clk, .bus = down[1] };
