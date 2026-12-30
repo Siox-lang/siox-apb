@@ -11,15 +11,15 @@ module apb;
 use std::bits::unsigned;
 
 pub struct Apb<A: integer, D: integer> {
-    pub paddr: unsigned[A],
-    pub pprot: unsigned[3],
+    pub paddr: unsigned<A>,
+    pub pprot: unsigned<3>,
     pub psel: Bit,
     pub penable: Bit,
     pub pwrite: Bit,
-    pub pwdata: unsigned[D],
-    pub pstrb: unsigned[D / 8],
+    pub pwdata: unsigned<D>,
+    pub pstrb: unsigned<D / 8>,
     pub pready: Bit,
-    pub prdata: unsigned[D],
+    pub prdata: unsigned<D>,
     pub pslverr: Bit
 }
 
@@ -39,11 +39,11 @@ pub view Completer<A: integer, D: integer> for Apb<A, D> {
 // combinational and the interconnect adds no wait states.
 pub entity Interconnect<A: integer, D: integer, N: integer, REGION: integer> {
     up: Apb<A, D> Completer,
-    down: Apb<A, D>[N] Requester
+    down: [Apb<A, D>; N] Requester
 }
 
 impl<A: integer, D: integer, N: integer, REGION: integer> Interconnect<A, D, N, REGION> {
-    let index: unsigned[A];
+    let index: unsigned<A>;
     index = up.paddr >> REGION;
     for i in 0..N - 1 {
         down[i].paddr = up.paddr;

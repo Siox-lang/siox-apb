@@ -36,4 +36,4 @@ sioxc --std <sioxc>/std --test apb_test.siox -o apb_test && ./apb_test
 
 `apb_test.siox` and `interconnect_test.siox` drive the interface and the
 interconnect from testbenches. Needs a
-`sioxc` with Siox-lang/sioxc#69: arrays of view ports.
+`sioxc` with Siox-lang/sioxc#1091 (2026-12-27) or later.
